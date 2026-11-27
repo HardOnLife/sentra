@@ -4,7 +4,7 @@ Release:        1%{?dist}
 Summary:        Lightweight local web development suite for Fedora Workstation
 
 License:        MIT
-URL:            https://github.com/d4vidjoy/sentra
+URL:            https://github.com/HardOnLife/sentra
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 BuildRequires:  golang >= 1.22
