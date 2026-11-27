@@ -49,7 +49,7 @@ Sentra is a fast, low-memory local web development environment built natively in
 ### Option 1: Install via Fedora COPR (Recommended)
 
 ```bash
-sudo dnf copr enable HardOnLife/sentra
+sudo dnf copr enable hardonlife/sentra
 sudo dnf install sentra
 ```
 
