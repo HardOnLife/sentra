@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Sentra
+GenericName=Local Web Development Suite
+Comment=Integrated PHP, Node.js, Auto-HTTPS, MariaDB, and SMTP environment for Fedora Workstation
+Exec=sentra
+Icon=id.sentra.DevSuite
+Terminal=false
+Categories=Development;WebDevelopment;
+Keywords=php;nginx;mariadb;sqlite;smtp;local;server;laravel;
+StartupNotify=true
+StartupWMClass=id.sentra.DevSuite
