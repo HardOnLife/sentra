@@ -2,6 +2,7 @@ package ui
 
 import (
 	"fmt"
+	"os"
 	"os/exec"
 	"strings"
 
@@ -119,6 +120,38 @@ func (dv *DatabasesView) Refresh() {
 	}
 
 	prefPage := adw.NewPreferencesPage()
+
+	// 0. Web Database Studio Launcher
+	studioURL := fmt.Sprintf("https://db.%s:%d", dv.cfg.TLD, dv.cfg.HTTPSPort)
+	if dv.cfg.HTTPSPort == 443 {
+		studioURL = fmt.Sprintf("https://db.%s", dv.cfg.TLD)
+	}
+
+	studioGroup := adw.NewPreferencesGroup()
+	studioGroup.SetTitle("Web Database Studio")
+	studioGroup.SetDescription("Inspect schemas, browse tables, and run SQL queries across SQLite and MariaDB.")
+
+	studioRow := adw.NewActionRow()
+	studioRow.SetTitle("Sentra Database Studio")
+	studioRow.SetSubtitle(studioURL)
+
+	openStudioBtn := gtk.NewButtonWithLabel("Open Web Studio")
+	openStudioBtn.AddCSSClass("suggested-action")
+	openStudioBtn.SetVAlign(gtk.AlignCenter)
+	studioDomain := fmt.Sprintf("db.%s", dv.cfg.TLD)
+	openStudioBtn.ConnectClicked(func() {
+		go func() {
+			hostsData, err := os.ReadFile("/etc/hosts")
+			if err == nil && !strings.Contains(string(hostsData), studioDomain) {
+				cmd := exec.Command("pkexec", "sh", "-c", fmt.Sprintf("echo '127.0.0.1 %s' >> /etc/hosts", studioDomain))
+				_ = cmd.Run()
+			}
+			_ = exec.Command("xdg-open", studioURL).Start()
+		}()
+	})
+	studioRow.AddSuffix(openStudioBtn)
+	studioGroup.Add(studioRow)
+	prefPage.Add(studioGroup)
 
 	// 1. Database & In-Memory Cache Engines
 	enginesGroup := adw.NewPreferencesGroup()

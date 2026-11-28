@@ -91,23 +91,23 @@ func (w *WebUIManager) registerVirtualHost(domain, toolDir string) error {
 	}
 	defer db.Close()
 
-	phpVer := "8.4"
+	phpVer := "php-8.4"
 	if runtimes, rtErr := w.store.ListRuntimes(); rtErr == nil {
 		for _, rt := range runtimes {
 			if rt.Installed && strings.HasPrefix(rt.Channel, "php-") {
-				phpVer = strings.TrimPrefix(rt.Channel, "php-")
+				phpVer = rt.Channel
 				break
 			}
 		}
 	}
 
 	_, execErr := db.Exec(`
-		INSERT INTO projects (name, path, domain, template, php_version, https_enabled, is_running, db_mode)
+		INSERT INTO projects (name, path, domain, framework, runtime_channel, https_enabled, is_running, db_mode)
 		VALUES ('sentra-db', ?, ?, 'PHP App', ?, 1, 1, 'mariadb')
 		ON CONFLICT(name) DO UPDATE SET
 			path = excluded.path,
 			domain = excluded.domain,
-			php_version = excluded.php_version,
+			runtime_channel = excluded.runtime_channel,
 			https_enabled = 1,
 			is_running = 1
 	`, toolDir, domain, phpVer)
